@@ -37,6 +37,13 @@ window.onload = ->
         document.body.append-child document.create-element \app
 ```
 
+```livescript
+#app.ls
+require! { react }
+module.exports = ({store})->
+   .pug App
+
+
 ```bash
 lsxc -whpsfkbc client.ls
 ```
