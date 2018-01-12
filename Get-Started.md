@@ -42,7 +42,7 @@ window.onload = ->
 require! { react }
 module.exports = ({store})->
    .pug App
-
+```
 
 ```bash
 lsxc -whpsfkbc client.ls
