@@ -9,15 +9,12 @@ require! {
     \react
     \./app.ls
     \prelude-ls : { obj-to-pairs, pairs-to-obj, map, each, concat, filter, find }
-    \localStorage
-    \./data-scheme.ls
     \socket.io-client : socket
-    \./router.ls : { restore-router, goto }
 }
 { parse, stringify } = JSON
 io = socket \/
 window.io = io
-store = observable data-scheme
+store = observable { some-store: 1 }
 io.on \connect , ->
 io.on \info, (data)->
     { field1, field2 } = data
@@ -25,6 +22,10 @@ io.on \info, (data)->
 Main = observer ({store, io})->
     app { store }
 window.store = store
+restore-router = ->
+   #router logic
+goto = ->
+   #router logic
 window.goto = (name)->
     goto name, store
 window.onpopstate = (event, state)-> 
