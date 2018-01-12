@@ -19,28 +19,10 @@ io = socket \/
 window.io = io
 store = observable data-scheme
 io.on \connect , ->
-update-rate = ([name, stats])->
-    store.coins[name].usd-price = stats.usd-price
-update-car = (local-race, car)-->
-    local-car =
-        local-race.cars |> find (.symbol is car.symbol)
-    local-car <<<< car
-process-race = (race)->
-    local-race =
-        store.races |> find (.race-eth-address is race.race-eth-address)
-    #race.cars |> each update-car local-race
-    update-prop = (name)->
-        local-race[name] = race[name]
-    race |> Object.keys |> each update-prop
-get-rate = (race-eth-address)->
-    store.races |> find (.race-eth-address is race-eth-address)
 io.on \info, (data)->
     { field1, field2 } = data
     ...
-save-store = !->
-    #local-storage.set-item(\store, stringify toJS store)
 Main = observer ({store, io})->
-    save-store!
     app { store }
 window.store = store
 window.goto = (name)->
