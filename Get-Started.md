@@ -7,7 +7,7 @@ require! {
     \mobx : { observable, toJS }
     \react-dom : { render }
     \react
-    \./app.ls
+    \./app.ls .  #implement it
     \prelude-ls : { obj-to-pairs, pairs-to-obj, map, each, concat, filter, find }
     \socket.io-client : socket
 }
